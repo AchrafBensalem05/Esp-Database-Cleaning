@@ -1,4 +1,4 @@
-﻿"""
+"""
 ESP Unified Inventory Database Builder
 =======================================
 Reads raw Excel files from Waha, Gialo, and Samah fields,
@@ -41,42 +41,13 @@ OUTPUT_FILE = os.path.join(OUT_DIR, "ESP_Unified_Database.xlsx")
 
 # â”€â”€â”€ UNIFIED COLUMN SCHEMA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 UNIFIED_COLUMNS = [
-    "Field",
-    "Company",
-    "Sort Order",
-    "WOC SKID â„–",
-    "Equip. Source",
-    "Part â„–",
-    "Serial â„–",
-    "Equip. Status",
-    "Equip. Type",
-    "Info Check",
-    "Description",
-    "Series",
-    "HP",
-    "Volts",
-    "Amps",
-    "Stages",
-    "Hsg",
-    "Thrust",
-    "With",
-    "Field Control",
-    "Date RIH",
-    "Date POH",
-    "ER â„–",
-    "Box â„– for Repair",
-    "Date Sent",
-    "BL â„– Sent",
-    "Date Received",
-    "BL â„– Received",
-    "T-Order or Ticket â„–",
-    "Box â„– Instock",
-    "Rack â„–",
-    "Well â„–",
-    "Remarks",
-    "Old Serial â„–",
-    "Last Updated Date",
-    "Update Done By",
+    "Field", "Company", "Equip. Status", "Equip. Type", "Series", "Description",
+    "HP", "Volts", "Amps", "Stages", "Sort Order", "WOC SKID №",
+    "Equip. Source", "Part №", "Serial №", "Info Check", "Hsg", "Thrust",
+    "With", "Field Control", "Date RIH", "Date POH", "ER №",
+    "Box № for Repair", "Date Sent", "BL № Sent", "Date Received",
+    "BL № Received", "T-Order or Ticket №", "Box № Instock", "Rack №",
+    "Well №", "Remarks", "Old Serial №", "Last Updated Date", "Update Done By",
 ]
 
 # â”€â”€â”€ WAHA CONFIGURATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -99,11 +70,11 @@ WAHA_SHEETS = {
 WAHA_COL_MAP = {
     "Sort Order": "Sort Order",
     "Sort\nOrder": "Sort Order",
-    "WOC SKID â„– ": "WOC SKID â„–",
-    "WOC SKID â„–": "WOC SKID â„–",
+    "WOC SKID № ": "WOC SKID №",
+    "WOC SKID №": "WOC SKID №",
     "Equip. Source": "Equip. Source",
-    "Part â„–": "Part â„–",
-    "Serial â„–": "Serial â„–",
+    "Part №": "Part №",
+    "Serial №": "Serial №",
     "Equip. Status": "Equip. Status",
     "Equip. type": "Equip. Type",
     "Info check": "Info Check",
@@ -121,21 +92,21 @@ WAHA_COL_MAP = {
     "FIELD CONTROL": "Field Control",
     "Date RIH": "Date RIH",
     "Date POH": "Date POH",
-    "ER â„–": "ER â„–",
-    "Box â„– for Repair": "Box â„– for Repair",
+    "ER №": "ER №",
+    "Box № for Repair": "Box № for Repair",
     "Date Sent from Waha ESP": "Date Sent",
-    "BL â„– of\nSent Equip.": "BL â„– Sent",
+    "BL № of\nSent Equip.": "BL № Sent",
     "Date Received at Waha ESP": "Date Received",
-    "BL â„– of\nReceived Equip.": "BL â„– Received",
-    "T-Order or Ticket â„–": "T-Order or Ticket â„–",
-    "Box â„– Instock": "Box â„– Instock",
-    "Box â„– INSTOCK": "Box â„– Instock",
-    "Rack â„–": "Rack â„–",
-    "Well â„–": "Well â„–",
-    " WELL": "Well â„–",
+    "BL № of\nReceived Equip.": "BL № Received",
+    "T-Order or Ticket №": "T-Order or Ticket №",
+    "Box № Instock": "Box № Instock",
+    "Box № INSTOCK": "Box № Instock",
+    "Rack №": "Rack №",
+    "Well №": "Well №",
+    " WELL": "Well №",
     "Remarks": "Remarks",
-    "Old Serial â„– ": "Old Serial â„–",
-    "Old Serial â„–": "Old Serial â„–",
+    "Old Serial № ": "Old Serial №",
+    "Old Serial №": "Old Serial №",
     "Last updated Date": "Last Updated Date",
     "Last Updated Date": "Last Updated Date",
     "Update Done By": "Update Done By",
@@ -167,18 +138,18 @@ SAMAH_SHEETS = [
 
 SAMAH_MAIN_COL_MAP = {
     "Sort Order": "Sort Order",
-    "WOC_#": "WOC SKID â„–",
-    "WOC â„–": "WOC SKID â„–",
+    "WOC_#": "WOC SKID №",
+    "WOC №": "WOC SKID №",
     "EQUIP SOURCE ": "Equip. Source",
     "EQUIP SOURCE": "Equip. Source",
     "SOURCE ": "Equip. Source",
     "SOURCE": "Equip. Source",
-    "F NO.": "Part â„–",
-    "PART NO": "Part â„–",
-    "Part No.": "Part â„–",
-    "Serial  No": "Serial â„–",
-    "Serial  â„–": "Serial â„–",
-    "Serial No": "Serial â„–",
+    "F NO.": "Part №",
+    "PART NO": "Part №",
+    "Part No.": "Part №",
+    "Serial  No": "Serial №",
+    "Serial  №": "Serial №",
+    "Serial No": "Serial №",
     "Equip Status": "Equip. Status",
     "Equipment Status": "Equip. Status",
     "Equip type": "Equip. Type",
@@ -204,34 +175,34 @@ SAMAH_MAIN_COL_MAP = {
     "Field Control": "Field Control",
     "Date RIH": "Date RIH",
     "Date POH": "Date POH",
-    "ER'S â„–": "ER â„–",
-    "ER No": "ER â„–",
-    "Box â„–": "Box â„– for Repair",
-    "Box No.": "Box â„– for Repair",
-    "BL â„–": "BL â„– Sent",
-    "B/L to Tripoli": "BL â„– Sent",
+    "ER'S №": "ER №",
+    "ER No": "ER №",
+    "Box №": "Box № for Repair",
+    "Box No.": "Box № for Repair",
+    "BL №": "BL № Sent",
+    "B/L to Tripoli": "BL № Sent",
     "Date to Tripoli": "Date Sent",
     "Date Rec. From Trip.": "Date Received",
     "Date Received": "Date Received",
-    "B/L from Tripoli": "BL â„– Received",
-    "T-Order â„–": "T-Order or Ticket â„–",
-    "Delivery Ticket No": "T-Order or Ticket â„–",
-    "Box â„–2": "Box â„– Instock",
-    "Rack â„–": "Rack â„–",
-    "Rack No": "Rack â„–",
-    "Rack No,": "Rack â„–",
-    "Well â„–": "Well â„–",
-    "Well No": "Well â„–",
+    "B/L from Tripoli": "BL № Received",
+    "T-Order №": "T-Order or Ticket №",
+    "Delivery Ticket No": "T-Order or Ticket №",
+    "Box №2": "Box № Instock",
+    "Rack №": "Rack №",
+    "Rack No": "Rack №",
+    "Rack No,": "Rack №",
+    "Well №": "Well №",
+    "Well No": "Well №",
     "Remarks": "Remarks",
-    "Old Serial â„–": "Old Serial â„–",
-    "Old serial number ": "Old Serial â„–",
-    "Old serial number": "Old Serial â„–",
-    "Old Ser. No": "Old Serial â„–",
-    "Old Ser No.": "Old Serial â„–",
-    "New Serial No": "Old Serial â„–",
-    "NEW SERIAL NUMPER": "Old Serial â„–",
-    "NEW SER NO.": "Old Serial â„–",
-    "EXCHANGE SERIAL NUMPER": "Old Serial â„–",
+    "Old Serial №": "Old Serial №",
+    "Old serial number ": "Old Serial №",
+    "Old serial number": "Old Serial №",
+    "Old Ser. No": "Old Serial №",
+    "Old Ser No.": "Old Serial №",
+    "New Serial No": "Old Serial №",
+    "NEW SERIAL NUMPER": "Old Serial №",
+    "NEW SER NO.": "Old Serial №",
+    "EXCHANGE SERIAL NUMPER": "Old Serial №",
     "UPDATE DONE BY": "Update Done By",
     "Updated by": "Update Done By",
     "Done By": "Update Done By",
@@ -246,7 +217,7 @@ SAMAH_MAIN_COL_MAP = {
 
 SAMAH_VASCO_COL_MAP = {
     "Item": "Sort Order",
-    "Serial  No": "Serial â„–",
+    "Serial  No": "Serial №",
     "Equip Status": "Equip. Status",
     "Equip type": "Equip. Type",
     "Description": "Description",
@@ -256,9 +227,9 @@ SAMAH_VASCO_COL_MAP = {
     "Stages": "Stages",
     "Date RIH": "Date RIH",
     "Date POH": "Date POH",
-    "Well No": "Well â„–",
+    "Well No": "Well №",
     "Done By": "Update Done By",
-    "EXCHANGE SERIAL NUMPER": "Old Serial â„–",
+    "EXCHANGE SERIAL NUMPER": "Old Serial №",
 }
 
 
@@ -323,11 +294,11 @@ EQUIP_STATUS_MAP = {
 }
 
 FIELD_STATUS_MAP = {
-    **{f'IN {raw}': corrected for raw, corrected in FIELD_STATUS_ALIASES.items()},
-    **{f'IN{raw}': corrected for raw, corrected in FIELD_STATUS_ALIASES.items()},
+    **{f'IN {raw}': f'SENT TO {corrected}' for raw, corrected in FIELD_STATUS_ALIASES.items()},
+    **{f'IN{raw}': f'SENT TO {corrected}' for raw, corrected in FIELD_STATUS_ALIASES.items()},
     **{f'SENT TO {raw}': f'SENT TO {corrected}' for raw, corrected in FIELD_STATUS_ALIASES.items()},
-    **{f'TRANSFER TO {raw}': f'TRANSFER TO {corrected}' for raw, corrected in FIELD_STATUS_ALIASES.items()},
-    **{f'TRANSFERRED TO {raw}': f'TRANSFER TO {corrected}' for raw, corrected in FIELD_STATUS_ALIASES.items()},
+    **{f'TRANSFER TO {raw}': f'SENT TO {corrected}' for raw, corrected in FIELD_STATUS_ALIASES.items()},
+    **{f'TRANSFERRED TO {raw}': f'SENT TO {corrected}' for raw, corrected in FIELD_STATUS_ALIASES.items()},
 }
 
 # ---------- EQUIP. TYPE ----------
@@ -510,10 +481,7 @@ def _clean_equip_status_value(val):
         else:
             return 'REPAIR'
 
-        action = sent_or_transfer.group(1)
-        if action == 'SENT TO':
-            return f'SENT TO {corrected_destination}'
-        return f'TRANSFER TO {corrected_destination}'
+        return f'SENT TO {corrected_destination}'
 
     # Contains-based fallback
     if 'EXCHANGE' in s:
@@ -548,11 +516,7 @@ def _clean_equip_status_value(val):
         return 'INSTOCK'
     for raw_field, corrected_field in FIELD_STATUS_ALIASES.items():
         if raw_field in s:
-            if 'SENT' in s:
-                return f'SENT TO {corrected_field}'
-            if 'TRANSFER' in s:
-                return f'TRANSFER TO {corrected_field}'
-            return corrected_field
+            return f'SENT TO {corrected_field}'
 
     return s if s else 'UNKNOWN'
 
@@ -899,8 +863,8 @@ def clean_info_check(df):
 
 
 def clean_part_number(df):
-    """Clean Part â„– column."""
-    col = "Part â„–"
+    """Clean Part № column."""
+    col = "Part №"
     if col not in df.columns:
         return df
     s = df[col].copy().astype(str)
@@ -941,23 +905,23 @@ def clean_dates(df):
 
 
 def filter_valid_rows(df):
-    """Remove rows where Sort Order is not a valid number and Serial â„– is also empty."""
+    """Remove rows where Sort Order is not a valid number and Serial № is also empty."""
     if "Sort Order" not in df.columns:
         return df
 
     sort_numeric = pd.to_numeric(df["Sort Order"], errors="coerce")
     serial_valid = (
-        df["Serial â„–"].notna()
-        & (df["Serial â„–"].astype(str).str.strip() != "")
-        & (df["Serial â„–"].astype(str) != "nan")
+        df["Serial №"].notna()
+        & (df["Serial №"].astype(str).str.strip() != "")
+        & (df["Serial №"].astype(str) != "nan")
     )
     keep = sort_numeric.notna() | serial_valid
     return df[keep].copy()
 
 
 def convert_serial_to_string(df):
-    """Ensure Serial â„– is always a clean string."""
-    col = "Serial â„–"
+    """Ensure Serial № is always a clean string."""
+    col = "Serial №"
     if col not in df.columns:
         return df
 
@@ -1066,13 +1030,13 @@ def clean_data(df):
     log("Standardizing Info Check...")
     df = clean_info_check(df)
 
-    log("Cleaning Part â„–...")
+    log("Cleaning Part No...")
     df = clean_part_number(df)
 
     log("Cleaning dates...")
     df = clean_dates(df)
 
-    log("Converting Serial â„– to string...")
+    log("Converting Serial No. to string...")
     df = convert_serial_to_string(df)
 
     log("Filtering valid rows...")
@@ -1116,16 +1080,16 @@ def style_worksheet(ws, num_rows, num_cols, is_table=False):
                 cell.fill = even_fill
 
     col_widths = {
-        "Field": 10, "Company": 18, "Sort Order": 10, "WOC SKID â„–": 15,
-        "Equip. Source": 18, "Part â„–": 16, "Serial â„–": 20,
+        "Field": 10, "Company": 18, "Sort Order": 10, "WOC SKID №": 15,
+        "Equip. Source": 18, "Part №": 16, "Serial №": 20,
         "Equip. Status": 16, "Equip. Type": 14, "Info Check": 12,
         "Description": 25, "Series": 10, "HP": 10, "Volts": 10,
         "Amps": 10, "Stages": 10, "Hsg": 8, "Thrust": 10, "With": 10,
-        "Field Control": 16, "Date RIH": 14, "Date POH": 14, "ER â„–": 12,
-        "Box â„– for Repair": 16, "Date Sent": 14, "BL â„– Sent": 16,
-        "Date Received": 14, "BL â„– Received": 16, "T-Order or Ticket â„–": 20,
-        "Box â„– Instock": 14, "Rack â„–": 12, "Well â„–": 12, "Remarks": 30,
-        "Old Serial â„–": 18, "Last Updated Date": 16, "Update Done By": 14,
+        "Field Control": 16, "Date RIH": 14, "Date POH": 14, "ER №": 12,
+        "Box № for Repair": 16, "Date Sent": 14, "BL № Sent": 16,
+        "Date Received": 14, "BL № Received": 16, "T-Order or Ticket №": 20,
+        "Box № Instock": 14, "Rack №": 12, "Well №": 12, "Remarks": 30,
+        "Old Serial №": 18, "Last Updated Date": 16, "Update Done By": 14,
     }
 
     for col_idx in range(1, num_cols + 1):
