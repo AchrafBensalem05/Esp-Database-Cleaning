@@ -1,0 +1,296 @@
+  --- Equip. Status ---
+    INSTOCK: 2426
+    INWELL: 2393
+    TRIPOLI RACK: 997
+    REPAIR: 692
+    USED: 177
+    EX TO SLB: 133
+    SENT TO NOVO: 116
+    IN GIALO: 96
+    SAMAH: 70
+    SENT TO TRIPOLI: 68
+    SENT TO SLB: 67
+    SENT TO LPC: 63
+    SURPLUS: 58
+    LOST IN HOLE: 42
+    JUNK: 40
+    IN SAMAH: 38
+    EXCHANGE: 31
+    SELECTED: 27
+    EXCHANGE 13-10-2021: 21
+    CONSTRUCTION: 17
+    NOT FOUND: 15
+    RETURN TO SLB: 15
+    STAND BY: 13
+    IN GAILO: 11
+    SERVICE: 10
+    RETURNED BACK: 9
+    IN DAHRA: 6
+    EXCHANGED: 5
+    OBSOLETE: 4
+    INSAMAH: 3
+    TRANSFER TO W.CON: 3
+    SENT TO GIALO: 1
+    RERUN: 1
+    TROPILRACK: 1
+
+  --- Equip. Type ---
+    2-PUMP: 1788
+    1-MOTOR: 1371
+    3-PROTECTOR: 868
+    4-G.SEPARATOR: 529
+    6-SENSOR: 382
+    3-TRANSFORMER: 345
+    5-G.HANDLER: 330
+    TRANSFORMER: 243
+    1-SENSOR: 156
+    2-VSD: 155
+    3-M-SEAL: 151
+    4-G.SEP: 148
+    9-MLE: 138
+    7-TRANSFORMER: 130
+    4-G. SEPARATOR: 126
+    5-INTAKE: 109
+    SENSOR: 107
+    8-TRANSFORMER: 103
+    VSD: 98
+    5-VAPRO: 95
+    3-SEAL: 84
+    7-VSD: 77
+    6-TRANSFORMER: 45
+    8-VSD: 40
+    8-CABLE: 40
+    7-SWITCH BOARD: 25
+    CABLE: 25
+    MLE: 25
+    5-GAS HAN.: 19
+    8-G.P.U: 19
+    4-GAS SEP.: 11
+    9-SENSOR: 8
+    SAND FILTER: 8
+    DISCHARGE PRESSURE SUB: 8
+    BOLT-ON HEAD: 8
+    UPPER SAND TRAP: 7
+    SURFACE PANNEL: 4
+    MLE GUARD: 4
+    SHROUD: 4
+    8-MLE: 3
+    9-CABLE: 3
+    INTAKE: 2
+    BANDING BUCKLES: 1
+    BANDING REEL: 1
+    CONTROL LINE REEL: 1
+    CABLE GUARD FLAT: 1
+    SURFACE CABLE: 1
+
+  --- Info Check ---
+    NEW: 3054
+    OK: 642
+    REPAIRED: 533
+    EXCHANGE_NEW: 363
+    RST: 148
+    WSP REP: 127
+    NEW EXC: 87
+    EXCHANGE: 85
+    RERUN: 80
+    WSP NEW: 60
+    WSP EXC: 53
+    WAHA OWNED: 42
+    USED: 31
+    REWIND: 30
+    DRYOUT: 25
+    LOST IN HOLE: 25
+    WSPNEW: 24
+    OK,NEW: 22
+    ADD GAILO: 20
+    REP: 14
+    SPI REP: 10
+    WSP REPAIR: 9
+    REPAIR: 9
+    BRAND NEW: 7
+    MONEL_ESP: 7
+    WSP: 5
+    UNUSED: 4
+    S.I: 3
+    NEW WSP: 3
+    RESTOCK: 3
+    ADD DAHRA: 3
+    GOOD: 3
+    NOTE: 2
+    FROM GAILO: 2
+    SEE NOTE: 2
+    UPGRADE: 1
+    SERVICED: 1
+    EXCHANGE-NEW: 1
+    FOC: 1
+    FROM GIALO: 1
+    REUN: 1
+    OLD: 1
+    EXCHANGE NEW: 1
+    SHAFT SPLINE: 1
+    NOT FOUND: 1
+    WSP OK: 1
+    WRP REP: 1
+    RERUNN: 1
+    F: 1
+    ADD GIALO: 1
+    ESP REP: 1
+    WESP REP: 1
+    WSP RERUN: 1
+    NOT GOOD: 1
+    BAD: 1
+
+========================================
+  GIALO RAW TERMS
+========================================
+
+  --- Equip. Status ---
+    IN-WELL: 1024
+    IN-STOCK: 652
+    IN YARD: 6
+    RESTOCKED: 2
+    TO SLB 103: 1
+    IN-YARD: 1
+    INSTOCK: 1
+
+  --- Equip. Type ---
+    2-PUMP: 630
+    1-MOTOR: 515
+    3-PROTECTOR: 370
+    4-GAS SEP: 128
+    AGH: 26
+    IN-STOCK: 4
+    MGH: 2
+    M-AGH: 2
+    4-AGH: 2
+    1-PUMP: 1
+    BPBSL: 1
+    1-GAS-SEP: 1
+    5-AGH: 1
+    8-AGH: 1
+    GAS-SEP: 1
+    REPAIR: 1
+
+  --- Info Check ---
+    NEW: 22
+    : 1
+    LOST IN: 1
+
+========================================
+  SAMAH RAW TERMS
+========================================
+
+  --- Equip. Status ---
+    INSTOCK: 765
+    INWELL: 704
+    EXCHANGED: 294
+    TRIPOLI RACK: 191
+    REPAIR: 177
+    SENT TO WAHA: 175
+    SENT TO SLB: 49
+    EXCHANGE: 42
+    INSTOK: 32
+    LOST IN HOLE: 25
+    EXCHANGED WITH CTL: 23
+    EXCHANGED WITH NOVA: 21
+    UPGRADED: 11
+    TRANSFER TO GAILO: 9
+    SENT TO CTL: 8
+    IN STOCK: 8
+    TRIPOLY RACK: 8
+    T.R: 6
+    IN WELL: 5
+    RESTOCK: 4
+    EXCHANG: 4
+    SENT TO GALO: 3
+    EXCHANGED WITH SLB: 2
+    CONTINER: 1
+    EXCAHNGED: 1
+    SENT TO DAHRA: 1
+
+  --- Equip. Type ---
+    2-PUMP: 732
+    1-MOTOR: 482
+    3-PROTECTOR: 271
+    4-G-SEPARATOR: 186
+    3-SEAL: 127
+    4-INTAKE: 86
+    8-AGH: 82
+    MOTOR: 76
+    PUMP: 73
+    4-G.SEP: 64
+    3-M-SEAL: 60
+    5-SENSOR: 54
+    6-SENSOR: 52
+    5-VAPRO: 45
+    GAS.SEP: 42
+    4-G.SEPARATOR: 38
+    9-MLE: 26
+    8-CABLE: 22
+    7-SWITCH BOARD: 17
+    AGH: 13
+    4-G. SEPARATOR: 6
+    SENSOR: 3
+    VASCO: 2
+    4-G.SEPERATOR: 2
+    FILTER: 2
+    GS: 1
+    INTAKE: 1
+    8-VSD: 1
+    S.D TRANS: 1
+    S.U TRANS: 1
+
+  --- Info Check ---
+    NEW: 670
+    REPAIRED: 176
+    EXCHANGED: 69
+    OK: 54
+    RE: 49
+    PEPAIRED: 24
+    EXTCHANG: 18
+    REWIND: 17
+    DRYOUT: 17
+    NRW: 12
+    EXCHANGE: 11
+    RERUN: 10
+    REPAIR: 10
+    NW: 10
+    USED: 8
+    R: 7
+    EXCHANGEDE: 6
+    RST: 5
+    EXHANGED: 4
+    FROM WAHA: 4
+    EXCHANGE_NEW: 3
+    WSP EXC: 3
+    WSP REP: 3
+    NEW EXC: 3
+    EX: 3
+    REPARED: 3
+    EXCHNGE: 2
+    16/4/08: 2
+    WSP NEW: 2
+    WSP: 2
+    REPERD: 2
+    SLB REP: 1
+    EXCH: 1
+    EXCHNGED: 1
+    S.I: 1
+    REBAIRD: 1
+    REPIARED: 1
+    LOST: 1
+    EXCHANG: 1
+    REPIARD: 1
+    REBARD: 1
+    INSTOCK: 1
+    REPIRED: 1
+    REPED: 1
+    FIELD-TRANS: 1
+    DRYOUT-UMB: 1
+    DRY OUT: 1
+    1993-09-16 00:00:00: 1
+    26/11/97: 1
+    26/12/96: 1
+    GF-50-09: 1
+    MONEL_ESP: 1
+    REP: 1
