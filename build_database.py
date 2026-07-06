@@ -26,7 +26,7 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
-# â”€â”€â”€ PATHS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- PATHS ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RAW_DIR = os.path.join(BASE_DIR, "Data", "Raw")
 OUT_DIR = os.path.join(BASE_DIR, "Data", "Cleaned")
@@ -39,7 +39,7 @@ SAMAH_PASSWORD = "1111"
 
 OUTPUT_FILE = os.path.join(OUT_DIR, "ESP_Unified_Database.xlsx")
 
-# â”€â”€â”€ UNIFIED COLUMN SCHEMA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- UNIFIED COLUMN SCHEMA ---
 UNIFIED_COLUMNS = [
     "Field", "Company", "Equip. Status", "Equip. Type", "Series", "Description",
     "HP", "Volts", "Amps", "Stages", "Sort Order", "WOC SKID №",
@@ -50,7 +50,7 @@ UNIFIED_COLUMNS = [
     "Well №", "Remarks", "Old Serial №", "Last Updated Date", "Update Done By",
 ]
 
-# â”€â”€â”€ WAHA CONFIGURATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- WAHA CONFIGURATION ---
 WAHA_SHEETS = {
     "SLB": "SLB",
     "ADCO & WSP": "WSP",
@@ -112,7 +112,7 @@ WAHA_COL_MAP = {
     "Update Done By": "Update Done By",
 }
 
-# â”€â”€â”€ GIALO CONFIGURATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- GIALO CONFIGURATION ---
 GIALO_SHEETS = {
     "LPC": "LPC",
     "CTL": "CTL",
@@ -126,7 +126,7 @@ GIALO_COL_MAP = {
     "Date Received at Waha ESP": "Date Received",
 }
 
-# â”€â”€â”€ SAMAH CONFIGURATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- SAMAH CONFIGURATION ---
 SAMAH_SHEETS = [
     ("SLB", "SLB", 3),
     ("WSP's", "WSP", 5),
@@ -668,7 +668,7 @@ def _clean_info_check_value(val):
     return s if s else 'UNKNOWN'
 
 
-# â”€â”€â”€ HELPER FUNCTIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- HELPER FUNCTIONS ---
 
 def log(msg):
     print(f"  {msg}")
@@ -789,7 +789,7 @@ def safe_upper(val):
     return str(val).upper()
 
 
-# â”€â”€â”€ COLUMN-LEVEL CLEANING FUNCTIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- COLUMN-LEVEL CLEANING FUNCTIONS ---
 
 def clean_equip_source(df):
     """Clean the 'Equip. Source' column."""
@@ -863,7 +863,7 @@ def clean_info_check(df):
 
 
 def clean_part_number(df):
-    """Clean Part № column."""
+    """Clean Part No. column."""
     col = "Part №"
     if col not in df.columns:
         return df
@@ -905,7 +905,7 @@ def clean_dates(df):
 
 
 def filter_valid_rows(df):
-    """Remove rows where Sort Order is not a valid number and Serial № is also empty."""
+    """Remove rows where Sort Order is not a valid number and Serial No. is also empty."""
     if "Sort Order" not in df.columns:
         return df
 
@@ -920,7 +920,7 @@ def filter_valid_rows(df):
 
 
 def convert_serial_to_string(df):
-    """Ensure Serial № is always a clean string."""
+    """Ensure Serial No. is always a clean string."""
     col = "Serial №"
     if col not in df.columns:
         return df
@@ -937,20 +937,20 @@ def convert_serial_to_string(df):
     return df
 
 
-# â”€â”€â”€ READING PHASE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- READING PHASE ---
 
 def read_waha():
-    print("\nðŸ“‚ Reading WAHA field data...")
+    print("\nReading WAHA field data...")
     all_dfs = []
 
     for sheet_name, company in WAHA_SHEETS.items():
         try:
             df = read_excel_sheet(WAHA_FILE, sheet_name, header_row=7)
-            log(f"âœ“ {sheet_name} ({company}): {len(df)} rows")
+            log(f"OK {sheet_name} ({company}): {len(df)} rows")
             mapped = map_columns(df, WAHA_COL_MAP, "WAHA", company)
             all_dfs.append(mapped)
         except Exception as e:
-            log(f"âœ— {sheet_name}: {e}")
+            log(f"FAILED {sheet_name}: {e}")
 
     if all_dfs:
         result = pd.concat(all_dfs, ignore_index=True)
@@ -960,17 +960,17 @@ def read_waha():
 
 
 def read_gialo():
-    print("\nðŸ“‚ Reading GIALO field data...")
+    print("\nReading GIALO field data...")
     all_dfs = []
 
     for sheet_name, company in GIALO_SHEETS.items():
         try:
             df = read_excel_sheet(GIALO_FILE, sheet_name, header_row=7)
-            log(f"âœ“ {sheet_name} ({company}): {len(df)} rows")
+            log(f"OK {sheet_name} ({company}): {len(df)} rows")
             mapped = map_columns(df, GIALO_COL_MAP, "GIALO", company)
             all_dfs.append(mapped)
         except Exception as e:
-            log(f"âœ— {sheet_name}: {e}")
+            log(f"FAILED {sheet_name}: {e}")
 
     if all_dfs:
         result = pd.concat(all_dfs, ignore_index=True)
@@ -980,7 +980,7 @@ def read_gialo():
 
 
 def read_samah():
-    print("\nðŸ“‚ Reading SAMAH field data...")
+    print("\nReading SAMAH field data...")
     all_dfs = []
 
     with open(SAMAH_FILE, "rb") as f:
@@ -994,7 +994,7 @@ def read_samah():
             df = pd.read_excel(decrypted, sheet_name=sheet_name, header=header_row)
             df = df.dropna(how="all")
             df = truncate_at_summary(df)
-            log(f"âœ“ {sheet_name} ({company}): {len(df)} rows")
+            log(f"OK {sheet_name} ({company}): {len(df)} rows")
 
             if company == "VASCO & FRANKLIN":
                 mapped = map_columns(df, SAMAH_VASCO_COL_MAP, "SAMAH", company)
@@ -1003,7 +1003,7 @@ def read_samah():
 
             all_dfs.append(mapped)
         except Exception as e:
-            log(f"âœ— {sheet_name}: {e}")
+            log(f"FAILED {sheet_name}: {e}")
 
     if all_dfs:
         result = pd.concat(all_dfs, ignore_index=True)
@@ -1012,11 +1012,11 @@ def read_samah():
     return pd.DataFrame(columns=UNIFIED_COLUMNS)
 
 
-# â”€â”€â”€ CLEANING PHASE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- CLEANING PHASE ---
 
 def clean_data(df):
     """Apply all cleaning operations."""
-    print("\nðŸ§¹ Cleaning data...")
+    print("\nCleaning data...")
 
     log("Cleaning Equip. Source...")
     df = clean_equip_source(df)
@@ -1046,7 +1046,7 @@ def clean_data(df):
     return df
 
 
-# â”€â”€â”€ OUTPUT PHASE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- OUTPUT PHASE ---
 
 def style_worksheet(ws, num_rows, num_cols, is_table=False):
     """Apply styling to the worksheet."""
@@ -1116,7 +1116,7 @@ def style_worksheet(ws, num_rows, num_cols, is_table=False):
 
 def write_output(waha_df, gialo_df, samah_df, combined_df):
     """Write the unified database to Excel with formatting and protection."""
-    print("\nðŸ“ Writing output file...")
+    print("\nWriting output file...")
 
     passwords = {
         "WAHA": "waha2026",
@@ -1135,7 +1135,7 @@ def write_output(waha_df, gialo_df, samah_df, combined_df):
             with open(OUTPUT_FILE, "a"):
                 pass
         except PermissionError:
-            print(f"\nâŒ ERROR: Cannot write to {OUTPUT_FILE}")
+            print(f"\nERROR: Cannot write to {OUTPUT_FILE}")
             print("   The file is open in another program (e.g., Excel).")
             print("   Please close it and re-run the script.")
             sys.exit(1)
@@ -1150,12 +1150,12 @@ def write_output(waha_df, gialo_df, samah_df, combined_df):
     with pd.ExcelWriter(OUTPUT_FILE, engine="openpyxl") as writer:
         for sheet_name, df in field_sheets.items():
             if len(df) == 0:
-                log(f"âš  {sheet_name}: No data, creating empty sheet")
+                log(f"WARNING {sheet_name}: No data, creating empty sheet")
                 empty_df = pd.DataFrame(columns=UNIFIED_COLUMNS)
                 empty_df.to_excel(writer, sheet_name=sheet_name, index=False)
             else:
                 df.to_excel(writer, sheet_name=sheet_name, index=False)
-            log(f"âœ“ {sheet_name}: {len(df)} rows written")
+            log(f"OK {sheet_name}: {len(df)} rows written")
 
         wb = writer.book
         for sheet_name in field_sheets:
@@ -1174,7 +1174,7 @@ def write_output(waha_df, gialo_df, samah_df, combined_df):
                 showColumnStripes=False,
             )
             ws.add_table(tbl)
-            log(f"âœ“ Created Excel Table '{tbl_name}' in {sheet_name}")
+            log(f"OK Created Excel Table '{tbl_name}' in {sheet_name}")
 
         for sheet_name in field_sheets:
             ws = wb[sheet_name]
@@ -1189,54 +1189,54 @@ def write_output(waha_df, gialo_df, samah_df, combined_df):
                     sort=False,
                 )
 
-    print(f"\nâœ… Output saved to: {OUTPUT_FILE}")
+    print(f"\nOutput saved to: {OUTPUT_FILE}")
     print(f"   File size: {os.path.getsize(OUTPUT_FILE) / 1024 / 1024:.1f} MB")
 
 
-# â”€â”€â”€ VERIFICATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- VERIFICATION ---
 
 def verify_output(waha_df, gialo_df, samah_df, combined_df):
     """Run verification checks on the output."""
-    print("\nðŸ” Running verification checks...")
+    print("\nRunning verification checks...")
 
     total = len(waha_df) + len(gialo_df) + len(samah_df)
     assert len(combined_df) == total, f"Row count mismatch: {len(combined_df)} != {total}"
-    log(f"âœ“ Row counts match: {total} total")
+    log(f"OK Row counts match: {total} total")
 
     fields = combined_df["Field"].unique()
     for f in ["WAHA", "GIALO", "SAMAH"]:
         if f in fields:
-            log(f"âœ“ Field '{f}' present")
+            log(f"OK Field '{f}' present")
         else:
-            log(f"âš  Field '{f}' missing from combined data")
+            log(f"WARNING Field '{f}' missing from combined data")
 
     companies = combined_df["Company"].unique()
-    log(f"âœ“ {len(companies)} companies found: {sorted(companies)}")
+    log(f"OK {len(companies)} companies found: {sorted(companies)}")
 
     if "Equip. Source" in combined_df.columns:
         bad_values = ["BRAN NEW", "BRAND NEW", "ADD DAHRA", "ADD GAILO"]
         for bv in bad_values:
             count = (combined_df["Equip. Source"] == bv).sum()
             if count > 0:
-                log(f"âš  Found {count} rows with uncleaned '{bv}' in Equip. Source")
+                log(f"WARNING Found {count} rows with uncleaned '{bv}' in Equip. Source")
             else:
-                log(f"âœ“ No '{bv}' in Equip. Source")
+                log(f"OK No '{bv}' in Equip. Source")
 
     if "Equip. Status" in combined_df.columns:
         null_count = combined_df["Equip. Status"].isna().sum()
         if null_count > 0:
-            log(f"âš  {null_count} null values in Equip. Status")
+            log(f"WARNING {null_count} null values in Equip. Status")
         else:
-            log(f"âœ“ No null Equip. Status")
+            log(f"OK No null Equip. Status")
 
     # Show value distribution for the three standardized columns
     for col in ["Equip. Status", "Equip. Type", "Info Check"]:
         if col in combined_df.columns:
-            print(f"\nðŸ“Š {col} value counts:")
+            print(f"\n{col} value counts:")
             for val, cnt in combined_df[col].value_counts().head(20).items():
                 print(f"    {val}: {cnt}")
 
-    print("\nðŸ“Š Summary by Field:")
+    print("\nSummary by Field:")
     for field in ["WAHA", "GIALO", "SAMAH"]:
         field_df = combined_df[combined_df["Field"] == field]
         print(f"\n  {field}: {len(field_df)} rows")
@@ -1245,20 +1245,20 @@ def verify_output(waha_df, gialo_df, samah_df, combined_df):
                 print(f"    {company}: {count}")
 
     print("\n" + "=" * 60)
-    print("ðŸŽ‰ Database build complete!")
+    print("Database build complete!")
     print(f"   Output: {OUTPUT_FILE}")
     print(f"   Total rows: {len(combined_df)}")
     print(f"   Fields: {len(fields)}")
     print(f"   Companies: {len(companies)}")
     print("=" * 60)
 
-    print("\nðŸ”’ Sheet Protection:")
+    print("\nSheet Protection:")
     print("   WAHA:       Password = waha2026")
     print("   GIALO:      Password = gialo2026")
     print("   SAMAH:      Password = samah2026")
 
 
-# â”€â”€â”€ MAIN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# --- MAIN ---
 
 def main():
     print("=" * 60)
